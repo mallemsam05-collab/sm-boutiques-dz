@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique En Ligne DZ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: confiant, direct, chaleureux — une jeune créatrice qui parle aux vendeuses algériennes
+   IDEA: une vitrine de boutique la nuit, avec les vrais écrans en vitrine
+   PICTURE: trois téléphones du site Accessoire AZ en éventail
+   COLOUR and TYPE: bleu nuit de la marque SM + jaune SM ; Poppins titres, Inter texte
+   LAYOUT: une colonne sur téléphone, deux colonnes au-dessus de 900px */
+:root{color-scheme:light dark;--bg:light-dark(#F7F4EC,#0B1530);--ink:light-dark(#14213D,#F2F0EA);--soft:light-dark(#4A5468,#B9C3DC);--card:light-dark(#FFFFFF,#14214A);--line:light-dark(#E6E0D2,#22336A);--y:#F5C518;--navy:#0B1530;--gold:light-dark(#8A6700,#F5C518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Arial,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(36px,6vw,80px) max(5vw,18px)}.wrap{max-width:1140px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:40px;background:var(--y);color:#14213D;font:600 16px Poppins,Arial,sans-serif;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#F2F0EA}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px Poppins,Arial,sans-serif;text-decoration:none}
+.brand svg{flex:none}
+.top .btn{min-height:44px;padding:8px 18px;font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="#accueil"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F5C518"/><text x="20" y="26.5" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="17" fill="#0B1530">SM</text></svg>Boutique En Ligne DZ</a>
+<a class="btn" href="https://wa.me/213553455593">WhatsApp</a>
+</div></header>
+
+<style>
+.hero{background:var(--navy);color:#F2F0EA;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.22),transparent 65%)}
+.hero .wrap{display:grid;gap:40px;align-items:center;position:relative}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero h1 span{color:var(--y)}
+.hero .lead{font-size:18px;color:#C9D2E8;margin:20px 0 28px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.hero .btn.ghost{color:#F2F0EA;border-color:#34477F}
+.fan{position:relative;height:clamp(380px,62vw,560px)}
+.fan img{position:absolute;top:50%;left:50%;width:clamp(150px,27vw,240px);aspect-ratio:390/760;object-fit:cover;object-position:top;border:8px solid #1C1C24;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .5s}
+.fan img:nth-child(1){transform:translate(-118%,-46%) rotate(-8deg)}
+.fan img:nth-child(3){transform:translate(18%,-46%) rotate(8deg)}
+.fan img:nth-child(2){transform:translate(-50%,-52%);z-index:2}
+</style>
+<section class="band hero" id="accueil"><div class="wrap">
+<div>
+<h1>Le site de ta boutique en ligne, <span>pensé pour l’Algérie</span></h1>
+<p class="lead">Je crée des sites pour les boutiques qui vendent sur Instagram, TikTok et WhatsApp : catalogue clair, panier, commande envoyée sur ton WhatsApp, livraison et paiement à la livraison bien expliqués.</p>
+<div class="cta"><a class="btn" href="https://wa.me/213553455593">Demander mon devis gratuit</a><a class="btn ghost" href="#realisation">Voir une réalisation</a></div>
+</div>
+<div class="fan" aria-label="Le site Accessoire AZ sur téléphone">
+<img src="img/bijoux.jpg" alt="Catalogue des bijoux">
+<img src="img/accueil.jpg" alt="Accueil du site Accessoire AZ">
+<img src="img/etapes.jpg" alt="Commander en 3 étapes">
+</div>
+</div></section>
+
+<style>
+.grid3{display:grid;gap:18px;margin-top:32px}@media(min-width:760px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.card h3{margin-bottom:10px}.card p{color:var(--soft)}
+.kicker{font:600 15px Poppins,Arial,sans-serif;color:var(--gold);margin-bottom:10px}
+</style>
+<section class="band"><div class="wrap">
+<p class="kicker">Pourquoi un site ?</p>
+<h2>Vendre seulement sur Instagram et WhatsApp, c’est épuisant</h2>
+<div class="grid3">
+<div class="card"><h3>Toujours les mêmes questions</h3><p>« Prix ? », « Dispo ? », « Vous livrez à … ? » : sur ton site, les réponses sont déjà là.</p></div>
+<div class="card"><h3>Un catalogue enfin rangé</h3><p>Tes produits classés par catégorie, avec photos, au lieu d’être perdus entre les posts et les stories.</p></div>
+<div class="card"><h3>Plus de confiance</h3><p>Une vraie vitrine rassure les nouvelles clientes et leur donne envie de commander.</p></div>
+</div>
+</div></section>
+
+<style>
+.real{background:var(--card);border-block:1px solid var(--line)}
+.real .wrap{display:grid;gap:32px}@media(min-width:900px){.real .wrap{grid-template-columns:.8fr 1.2fr;align-items:center}}
+.ticks{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.ticks li{padding-left:32px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%2314213D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.shots figure{flex:none;margin:0;scroll-snap-align:start;width:clamp(180px,42vw,220px)}
+.shots img{width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top;border:7px solid #1C1C24;border-radius:26px;display:block}
+.shots figcaption{font-size:14px;color:var(--soft);margin-top:8px;text-align:center}
+.nav{display:flex;gap:10px}.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band real" id="realisation"><div class="wrap">
+<div>
+<p class="kicker">Réalisation</p>
+<h2>Accessoire AZ</h2>
+<p style="color:var(--soft);margin-top:14px">Boutique algérienne de bijoux pour femme : acier inoxydable, perles, corail et pierres. J’ai créé son site de A à Z.</p>
+<ul class="ticks">
+<li>Catalogue avec filtres : colliers, bracelets, bagues</li>
+<li>Panier et commande en 3 étapes, envoyée sur WhatsApp</li>
+<li>Livraison 69 wilayas et paiement à la réception</li>
+<li>Questions fréquentes et QR code pour partager</li>
+</ul>
+<a class="btn" href="https://accessoire-az-dz.netlify.app">Visiter le site</a>
+</div>
+<div>
+<div class="shots" id="shots">
+<figure><img src="img/accueil.jpg" alt="Accueil"><figcaption>Accueil</figcaption></figure>
+<figure><img src="img/bijoux.jpg" alt="Catalogue"><figcaption>Catalogue</figcaption></figure>
+<figure><img src="img/bijoux2.jpg" alt="Fiches produits"><figcaption>Fiches produits</figcaption></figure>
+<figure><img src="img/etapes.jpg" alt="Commande en 3 étapes"><figcaption>Commande en 3 étapes</figcaption></figure>
+<figure><img src="img/faq.jpg" alt="Questions fréquentes"><figcaption>Questions fréquentes</figcaption></figure>
+</div>
+<div class="nav"><button id="prev" aria-label="Capture précédente">‹</button><button id="next" aria-label="Capture suivante">›</button></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker">Mes services</p>
+<h2>Ce que je peux faire pour ta boutique</h2>
+<div class="grid3">
+<div class="card"><h3>Site boutique en ligne</h3><p>Accueil, catalogue, panier et commande sur WhatsApp, à tes couleurs et adapté au téléphone.</p></div>
+<div class="card"><h3>Publications réseaux sociaux</h3><p>Posts et vidéos pour Instagram et TikTok, en français, en darija ou en arabe.</p></div>
+<div class="card"><h3>Mises à jour</h3><p>Nouveaux produits ? Je les ajoute sur ton site pour que ton catalogue reste à jour.</p></div>
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:14px;margin-top:32px;counter-reset:s}@media(min-width:760px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step{border-top:3px solid var(--y);padding-top:16px}
+.step b{display:block;font:700 34px Poppins,Arial,sans-serif;color:var(--gold);line-height:1;margin-bottom:10px}
+.step p{color:var(--soft)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<p class="kicker">Comment on travaille</p>
+<h2>Ton site en 4 étapes</h2>
+<div class="steps">
+<div class="step"><b>1</b><h3>On discute</h3><p>Sur WhatsApp, tu me parles de ta boutique.</p></div>
+<div class="step"><b>2</b><h3>Tu m’envoies tes produits</h3><p>Photos, noms, catégories, infos de livraison.</p></div>
+<div class="step"><b>3</b><h3>Je crée ton site</h3><p>À tes couleurs, et je te montre le résultat.</p></div>
+<div class="step"><b>4</b><h3>Il est en ligne</h3><p>Tu valides et tu partages ton lien.</p></div>
+</div>
+</div></section>
+
+<style>
+.contact{background:var(--y);color:#14213D}
+.contact .wrap{display:grid;gap:24px}@media(min-width:900px){.contact .wrap{grid-template-columns:1.2fr .8fr;align-items:center}}
+.contact h2{font-size:clamp(30px,5vw,48px)}
+.contact p{margin-top:12px;font-size:17px}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;padding:12px 20px;border-radius:16px;background:#14213D;color:#F2F0EA;text-decoration:none;font:600 16px Poppins,Arial,sans-serif}
+.links a span{color:#F5C518;font-weight:500;white-space:nowrap}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+<div>
+<h2>Chaque boutique est unique</h2>
+<p>Le prix dépend de ton nombre de produits et de ce que tu veux. Écris-moi pour ton devis gratuit.</p>
+</div>
+<div class="links">
+<a href="https://wa.me/213553455593">WhatsApp <span>+213 553 45 55 93</span></a>
+<a href="https://www.instagram.com/sm.boutiques.dz">Instagram <span>@sm.boutiques.dz</span></a>
+<a href="https://www.tiktok.com/@sm.boutiques.dz">TikTok <span>@sm.boutiques.dz</span></a>
+</div>
+</div></section>
+
+<footer class="band" style="padding-block:24px;text-align:center;color:var(--soft);font-size:14px">© Boutique En Ligne DZ · Samy Mallem · Création de sites pour boutiques en ligne en Algérie</footer>
+
+<script>{
+const s=document.getElementById('shots');
+const step=()=>{const f=s.querySelector('figure');return f?f.getBoundingClientRect().width+16:200};
+document.getElementById('prev').addEventListener('click',()=>s.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('next').addEventListener('click',()=>s.scrollBy({left:step(),behavior:'smooth'}));
+s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'})}});
+}</script>
+</body>
+</html>
