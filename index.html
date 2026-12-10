@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23F5C518'/%3E%3Ctext x='20' y='26.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='%230B1530'%3ESM%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icone.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Boutique En Ligne DZ","description":"Création de sites pour boutiques en ligne en Algérie : catalogue, panier, commande sur WhatsApp.","url":"https://sm-boutiques-dz.netlify.app/","image":"https://sm-boutiques-dz.netlify.app/img/apercu.jpg","telephone":"+213553455593","areaServed":{"@type":"Country","name":"Algérie"},"founder":{"@type":"Person","name":"Samy Mallem"},"sameAs":["https://www.instagram.com/sm.boutiques.dz","https://www.tiktok.com/@sm.boutiques.dz"]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;600&display=swap">
 <style>
 /* VOICE: confiant, direct, chaleureux — une jeune créatrice qui parle aux vendeuses algériennes
@@ -35,6 +36,20 @@ p{margin:0}a{color:inherit}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fwa{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 18px;border-radius:30px;background:#25D366;color:#fff;font:600 15px Poppins,Arial,sans-serif;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.fwa svg{width:22px;height:22px;fill:#fff;flex:none}
+.lg{min-height:44px;padding:8px 14px;border-radius:40px;border:2px solid #34477F;background:transparent;color:#F2F0EA;font:600 15px Poppins,Tajawal,Arial,sans-serif;cursor:pointer}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font:600 15px Poppins,Arial,sans-serif;color:var(--gold);text-decoration:none}
+.card{display:flex;flex-direction:column}.card .more{margin-top:auto;padding-top:14px}
+.faq{max-width:760px;margin-top:28px;display:grid;gap:12px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;min-height:52px;padding:14px 0;font:600 17px Poppins,Arial,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--gold);font-size:24px}.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--soft);padding-bottom:16px}
+footer{padding-bottom:96px!important}
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .btn,[dir=rtl] .kicker,[dir=rtl] .brand,[dir=rtl] .fwa,[dir=rtl] .more,[dir=rtl] .faq summary,[dir=rtl] .links a{font-family:Tajawal,Arial,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.3}
+[dir=rtl] .ticks li{padding-left:0;padding-right:32px}[dir=rtl] .ticks li::before{left:auto;right:0}
 </style>
 </head>
 <body>
@@ -45,10 +60,11 @@ p{margin:0}a{color:inherit}
 .brand{display:flex;align-items:center;gap:10px;font:700 17px Poppins,Arial,sans-serif;text-decoration:none}
 .brand svg{flex:none}
 .top .btn{min-height:44px;padding:8px 18px;font-size:15px}
+@media(max-width:479px){.top .btn{display:none}}
 </style>
 <header class="top"><div class="wrap">
 <a class="brand" href="#accueil"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F5C518"/><text x="20" y="26.5" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="17" fill="#0B1530">SM</text></svg>Boutique En Ligne DZ</a>
-<a class="btn" href="https://wa.me/213553455593">WhatsApp</a>
+<div style="display:flex;gap:8px;align-items:center"><button type="button" class="lg" id="lg" lang="ar">العربية</button><a class="btn" data-wa="hello" href="https://wa.me/213553455593?text=Bonjour%20Samy%20%F0%9F%91%8B%20Je%20viens%20de%20ton%20site.%20J%27aimerais%20un%20site%20pour%20ma%20boutique.">WhatsApp</a></div>
 </div></header>
 
 <style>
@@ -61,21 +77,21 @@ p{margin:0}a{color:inherit}
 .hero .lead{font-size:18px;color:#C9D2E8;margin:20px 0 28px;max-width:34em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}.hero .btn.ghost{color:#F2F0EA;border-color:#34477F}
 .fan{position:relative;height:clamp(380px,62vw,560px)}
-.fan img{position:absolute;top:50%;left:50%;width:clamp(150px,27vw,240px);aspect-ratio:390/760;object-fit:cover;object-position:top;border:8px solid #1C1C24;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .5s}
+.fan img{position:absolute;top:50%;left:50%;width:clamp(150px,27vw,240px);height:auto;aspect-ratio:390/760;object-fit:cover;object-position:top;border:8px solid #1C1C24;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .5s}
 .fan img:nth-child(1){transform:translate(-118%,-46%) rotate(-8deg)}
 .fan img:nth-child(3){transform:translate(18%,-46%) rotate(8deg)}
 .fan img:nth-child(2){transform:translate(-50%,-52%);z-index:2}
 </style>
 <section class="band hero" id="accueil"><div class="wrap">
 <div>
-<h1>Le site de ta boutique en ligne, <span>pensé pour l’Algérie</span></h1>
-<p class="lead">Je crée des sites pour les boutiques qui vendent sur Instagram, TikTok et WhatsApp : catalogue clair, panier, commande envoyée sur ton WhatsApp, livraison et paiement à la livraison bien expliqués.</p>
-<div class="cta"><a class="btn" href="https://wa.me/213553455593">Demander mon devis gratuit</a><a class="btn ghost" href="#realisation">Voir une réalisation</a></div>
+<h1 data-i18n="h1">Le site de ta boutique en ligne, <span>pensé pour l’Algérie</span></h1>
+<p class="lead" data-i18n="lead">Je crée des sites pour les boutiques qui vendent sur Instagram, TikTok et WhatsApp : catalogue clair, panier, commande envoyée sur ton WhatsApp, livraison et paiement à la livraison bien expliqués.</p>
+<div class="cta"><a class="btn" data-wa="devis" data-i18n="devis" href="https://wa.me/213553455593?text=Bonjour%20Samy%20%F0%9F%91%8B%20Je%20veux%20un%20devis%20gratuit%20pour%20ma%20boutique.%0ANom%20de%20la%20boutique%20%3A%0ACe%20que%20je%20vends%20%3A%0ANombre%20de%20produits%20%28environ%29%20%3A%0AMon%20Instagram%20ou%20TikTok%20%3A">Demander mon devis gratuit</a><a class="btn ghost" href="#realisation" data-i18n="voir">Voir une réalisation</a></div>
 </div>
 <div class="fan" aria-label="Le site Accessoire AZ sur téléphone">
-<img src="img/bijoux.jpg" alt="Catalogue des bijoux">
-<img src="img/accueil.jpg" alt="Accueil du site Accessoire AZ">
-<img src="img/etapes.jpg" alt="Commander en 3 étapes">
+<img src="img/bijoux.webp" alt="Catalogue des bijoux" width="600" height="1169">
+<img src="img/accueil.webp" alt="Accueil du site Accessoire AZ" width="600" height="1169" fetchpriority="high">
+<img src="img/etapes.webp" alt="Commander en 3 étapes" width="600" height="1169">
 </div>
 </div></section>
 
@@ -86,12 +102,12 @@ p{margin:0}a{color:inherit}
 .kicker{font:600 15px Poppins,Arial,sans-serif;color:var(--gold);margin-bottom:10px}
 </style>
 <section class="band"><div class="wrap">
-<p class="kicker">Pourquoi un site ?</p>
-<h2>Vendre seulement sur Instagram et WhatsApp, c’est épuisant</h2>
+<p class="kicker" data-i18n="k1">Pourquoi un site ?</p>
+<h2 data-i18n="t1">Vendre seulement sur Instagram et WhatsApp, c’est épuisant</h2>
 <div class="grid3">
-<div class="card"><h3>Toujours les mêmes questions</h3><p>« Prix ? », « Dispo ? », « Vous livrez à … ? » : sur ton site, les réponses sont déjà là.</p></div>
-<div class="card"><h3>Un catalogue enfin rangé</h3><p>Tes produits classés par catégorie, avec photos, au lieu d’être perdus entre les posts et les stories.</p></div>
-<div class="card"><h3>Plus de confiance</h3><p>Une vraie vitrine rassure les nouvelles clientes et leur donne envie de commander.</p></div>
+<div class="card"><h3 data-i18n="p1t">Toujours les mêmes questions</h3><p data-i18n="p1p">« Prix ? », « Dispo ? », « Vous livrez à … ? » : sur ton site, les réponses sont déjà là.</p></div>
+<div class="card"><h3 data-i18n="p2t">Un catalogue enfin rangé</h3><p data-i18n="p2p">Tes produits classés par catégorie, avec photos, au lieu d’être perdus entre les posts et les stories.</p></div>
+<div class="card"><h3 data-i18n="p3t">Plus de confiance</h3><p data-i18n="p3p">Une vraie vitrine rassure les nouvelles clientes et leur donne envie de commander.</p></div>
 </div>
 </div></section>
 
@@ -103,42 +119,44 @@ p{margin:0}a{color:inherit}
 .ticks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%2314213D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
 .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
 .shots figure{flex:none;margin:0;scroll-snap-align:start;width:clamp(180px,42vw,220px)}
-.shots img{width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top;border:7px solid #1C1C24;border-radius:26px;display:block}
+.shots img{width:100%;height:auto;aspect-ratio:390/760;object-fit:cover;object-position:top;border:7px solid #1C1C24;border-radius:26px;display:block}
 .shots figcaption{font-size:14px;color:var(--soft);margin-top:8px;text-align:center}
 .nav{display:flex;gap:10px}.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
 </style>
 <section class="band real" id="realisation"><div class="wrap">
 <div>
-<p class="kicker">Réalisation</p>
+<p class="kicker" data-i18n="k2">Réalisation</p>
 <h2>Accessoire AZ</h2>
-<p style="color:var(--soft);margin-top:14px">Boutique algérienne de bijoux pour femme : acier inoxydable, perles, corail et pierres. J’ai créé son site de A à Z.</p>
+<p style="color:var(--soft);margin-top:14px" data-i18n="raz">Boutique algérienne de bijoux pour femme : acier inoxydable, perles, corail et pierres. J’ai créé son site de A à Z.</p>
 <ul class="ticks">
-<li>Catalogue avec filtres : colliers, bracelets, bagues</li>
-<li>Panier et commande en 3 étapes, envoyée sur WhatsApp</li>
-<li>Livraison 69 wilayas et paiement à la réception</li>
-<li>Questions fréquentes et QR code pour partager</li>
+<li data-i18n="r1">Catalogue avec filtres : colliers, bracelets, bagues</li>
+<li data-i18n="r2">Panier et commande en 3 étapes, envoyée sur WhatsApp</li>
+<li data-i18n="r3">Site en français et en arabe</li>
+<li data-i18n="r4">Assistante qui répond aux clientes 24h/24</li>
+<li data-i18n="r5">Livraison 69 wilayas et paiement à la réception</li>
+<li data-i18n="r6">Site léger, rapide même avec une petite connexion</li>
 </ul>
-<a class="btn" href="https://accessoire-az-dz.netlify.app">Visiter le site</a>
+<a class="btn" href="https://accessoire-az-dz.netlify.app" data-i18n="visit">Visiter le site</a>
 </div>
 <div>
 <div class="shots" id="shots">
-<figure><img src="img/accueil.jpg" alt="Accueil"><figcaption>Accueil</figcaption></figure>
-<figure><img src="img/bijoux.jpg" alt="Catalogue"><figcaption>Catalogue</figcaption></figure>
-<figure><img src="img/bijoux2.jpg" alt="Fiches produits"><figcaption>Fiches produits</figcaption></figure>
-<figure><img src="img/etapes.jpg" alt="Commande en 3 étapes"><figcaption>Commande en 3 étapes</figcaption></figure>
-<figure><img src="img/faq.jpg" alt="Questions fréquentes"><figcaption>Questions fréquentes</figcaption></figure>
+<figure><img src="img/accueil.webp" alt="Accueil" width="600" height="1169" loading="lazy" decoding="async"><figcaption data-i18n="f1">Accueil</figcaption></figure>
+<figure><img src="img/bijoux.webp" alt="Catalogue" width="600" height="1169" loading="lazy" decoding="async"><figcaption data-i18n="f2">Catalogue</figcaption></figure>
+<figure><img src="img/bijoux2.webp" alt="Fiches produits" width="600" height="1169" loading="lazy" decoding="async"><figcaption data-i18n="f3">Fiches produits</figcaption></figure>
+<figure><img src="img/etapes.webp" alt="Commande en 3 étapes" width="600" height="1169" loading="lazy" decoding="async"><figcaption data-i18n="f4">Commande en 3 étapes</figcaption></figure>
+<figure><img src="img/faq.webp" alt="Questions fréquentes" width="600" height="1169" loading="lazy" decoding="async"><figcaption data-i18n="f5">Questions fréquentes</figcaption></figure>
 </div>
 <div class="nav"><button id="prev" aria-label="Capture précédente">‹</button><button id="next" aria-label="Capture suivante">›</button></div>
 </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<p class="kicker">Mes services</p>
-<h2>Ce que je peux faire pour ta boutique</h2>
+<p class="kicker" data-i18n="k3">Mes services</p>
+<h2 data-i18n="t3">Ce que je peux faire pour ta boutique</h2>
 <div class="grid3">
-<div class="card"><h3>Site boutique en ligne</h3><p>Accueil, catalogue, panier et commande sur WhatsApp, à tes couleurs et adapté au téléphone.</p></div>
-<div class="card"><h3>Publications réseaux sociaux</h3><p>Posts et vidéos pour Instagram et TikTok, en français, en darija ou en arabe.</p></div>
-<div class="card"><h3>Mises à jour</h3><p>Nouveaux produits ? Je les ajoute sur ton site pour que ton catalogue reste à jour.</p></div>
+<div class="card"><h3 data-i18n="s1t">Site boutique en ligne</h3><p data-i18n="s1p">Accueil, catalogue, panier et commande sur WhatsApp, à tes couleurs, en français et/ou en arabe, adapté au téléphone.</p><a class="more" data-wa="site" data-i18n="ask" href="https://wa.me/213553455593?text=Bonjour%20Samy%20%F0%9F%91%8B%20Je%20suis%20int%C3%A9ress%C3%A9e%20par%20un%20site%20pour%20ma%20boutique%20en%20ligne.">Je veux ce service →</a></div>
+<div class="card"><h3 data-i18n="s2t">Publications réseaux sociaux</h3><p data-i18n="s2p">Posts et vidéos pour Instagram et TikTok, en français, en darija ou en arabe, avec un planning pour publier régulièrement.</p><a class="more" data-wa="pub" data-i18n="ask" href="https://wa.me/213553455593?text=Bonjour%20Samy%20%F0%9F%91%8B%20Je%20suis%20int%C3%A9ress%C3%A9e%20par%20des%20publications%20Instagram%20/%20TikTok%20pour%20ma%20boutique.">Je veux ce service →</a></div>
+<div class="card"><h3 data-i18n="s3t">Mises à jour</h3><p data-i18n="s3p">Nouveaux produits ? Je les ajoute sur ton site pour que ton catalogue reste à jour.</p><a class="more" data-wa="maj" data-i18n="ask" href="https://wa.me/213553455593?text=Bonjour%20Samy%20%F0%9F%91%8B%20J%27ai%20d%C3%A9j%C3%A0%20un%20site%20et%20je%20voudrais%20des%20mises%20%C3%A0%20jour.">Je veux ce service →</a></div>
 </div>
 </div></section>
 
@@ -149,12 +167,12 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="band reel" id="video" style="padding-top:0"><div class="wrap">
 <div>
-<p class="kicker">En vidéo</p>
-<h2>30 secondes pour tout comprendre</h2>
-<p>Ce que je crée pour ta boutique, en un coup d’œil. Tu peux la partager à une amie qui vend en ligne.</p>
-<a class="btn ghost" href="https://www.tiktok.com/@sm.boutiques.dz">Plus de vidéos sur TikTok</a>
+<p class="kicker" data-i18n="k4">En vidéo</p>
+<h2 data-i18n="t4">30 secondes pour tout comprendre</h2>
+<p data-i18n="v">Ce que je crée pour ta boutique, en un coup d’œil. Tu peux la partager à une amie qui vend en ligne.</p>
+<a class="btn ghost" href="https://www.tiktok.com/@sm.boutiques.dz" data-i18n="tt">Plus de vidéos sur TikTok</a>
 </div>
-<video src="videos/reel-sites-web.mp4" poster="videos/cover.jpg" controls playsinline preload="none" aria-label="Vidéo de présentation Boutique En Ligne DZ"></video>
+<video src="videos/reel-sites-web.mp4" poster="videos/cover.webp" controls playsinline preload="none" aria-label="Vidéo de présentation Boutique En Ligne DZ"></video>
 </div></section>
 
 <style>
@@ -164,13 +182,25 @@ p{margin:0}a{color:inherit}
 .step p{color:var(--soft)}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
-<p class="kicker">Comment on travaille</p>
-<h2>Ton site en 4 étapes</h2>
+<p class="kicker" data-i18n="k5">Comment on travaille</p>
+<h2 data-i18n="t5">Ton site en 4 étapes</h2>
 <div class="steps">
-<div class="step"><b>1</b><h3>On discute</h3><p>Sur WhatsApp, tu me parles de ta boutique.</p></div>
-<div class="step"><b>2</b><h3>Tu m’envoies tes produits</h3><p>Photos, noms, catégories, infos de livraison.</p></div>
-<div class="step"><b>3</b><h3>Je crée ton site</h3><p>À tes couleurs, et je te montre le résultat.</p></div>
-<div class="step"><b>4</b><h3>Il est en ligne</h3><p>Tu valides et tu partages ton lien.</p></div>
+<div class="step"><b>1</b><h3 data-i18n="e1t">On discute</h3><p data-i18n="e1p">Sur WhatsApp, tu me parles de ta boutique.</p></div>
+<div class="step"><b>2</b><h3 data-i18n="e2t">Tu m’envoies tes produits</h3><p data-i18n="e2p">Photos, noms, catégories, infos de livraison.</p></div>
+<div class="step"><b>3</b><h3 data-i18n="e3t">Je crée ton site</h3><p data-i18n="e3p">À tes couleurs, et je te montre le résultat.</p></div>
+<div class="step"><b>4</b><h3 data-i18n="e4t">Il est en ligne</h3><p data-i18n="e4p">Tu valides et tu partages ton lien.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<p class="kicker" data-i18n="k6">Questions fréquentes</p>
+<h2 data-i18n="t6">Tu te poses ces questions ?</h2>
+<div class="faq">
+<details><summary data-i18n="q1">Je n’ai pas d’ordinateur, c’est un problème ?</summary><p data-i18n="a1">Non. Tout se fait sur WhatsApp, et ton site se consulte et se partage depuis ton téléphone.</p></details>
+<details><summary data-i18n="q2">Combien ça coûte ?</summary><p data-i18n="a2">Ça dépend de ton nombre de produits et de ce que tu veux. Le devis est gratuit : écris-moi sur WhatsApp.</p></details>
+<details><summary data-i18n="q3">Mes clientes paient comment ?</summary><p data-i18n="a3">Comme d’habitude, à la livraison. Le site t’envoie la commande sur WhatsApp avec le nom, le téléphone et la wilaya de la cliente.</p></details>
+<details><summary data-i18n="q4">Le site peut être en arabe ?</summary><p data-i18n="a4">Oui : en français, en arabe, ou les deux avec un bouton pour changer de langue.</p></details>
+<details><summary data-i18n="q5">Je peux ajouter des produits plus tard ?</summary><p data-i18n="a5">Oui. Tu m’envoies les photos et les infos, je les ajoute sur ton site.</p></details>
 </div>
 </div></section>
 
@@ -185,25 +215,89 @@ p{margin:0}a{color:inherit}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
 <div>
-<h2>Chaque boutique est unique</h2>
-<p>Le prix dépend de ton nombre de produits et de ce que tu veux. Écris-moi pour ton devis gratuit.</p>
+<h2 data-i18n="t7">Chaque boutique est unique</h2>
+<p data-i18n="pr">Le prix dépend de ton nombre de produits et de ce que tu veux. Écris-moi pour ton devis gratuit.</p>
 </div>
 <div class="links">
-<a href="https://wa.me/213553455593">WhatsApp <span>+213 553 45 55 93</span></a>
+<a data-wa="devis" href="https://wa.me/213553455593?text=Bonjour%20Samy%20%F0%9F%91%8B%20Je%20veux%20un%20devis%20gratuit%20pour%20ma%20boutique.%0ANom%20de%20la%20boutique%20%3A%0ACe%20que%20je%20vends%20%3A%0ANombre%20de%20produits%20%28environ%29%20%3A%0AMon%20Instagram%20ou%20TikTok%20%3A">WhatsApp <span dir="ltr">+213 553 45 55 93</span></a>
 <a href="https://www.instagram.com/sm.boutiques.dz">Instagram <span>@sm.boutiques.dz</span></a>
 <a href="https://www.tiktok.com/@sm.boutiques.dz">TikTok <span>@sm.boutiques.dz</span></a>
-<a href="portfolio-boutique-en-ligne-dz.pdf" download>Portfolio PDF <span>Télécharger</span></a>
+<a href="portfolio-boutique-en-ligne-dz.pdf" download><span data-i18n="pdf" style="color:inherit;font-weight:600">Portfolio PDF</span> <span data-i18n="dl">Télécharger</span></a>
 </div>
 </div></section>
 
-<footer class="band" style="padding-block:24px;text-align:center;color:var(--soft);font-size:14px">© Boutique En Ligne DZ · Samy Mallem · Création de sites pour boutiques en ligne en Algérie</footer>
+<footer class="band" style="padding-block:24px;text-align:center;color:var(--soft);font-size:14px" data-i18n="ft">© Boutique En Ligne DZ · Samy Mallem · Création de sites pour boutiques en ligne en Algérie</footer>
+<a class="fwa" data-wa="devis" href="https://wa.me/213553455593?text=Bonjour%20Samy%20%F0%9F%91%8B%20Je%20veux%20un%20devis%20gratuit%20pour%20ma%20boutique.%0ANom%20de%20la%20boutique%20%3A%0ACe%20que%20je%20vends%20%3A%0ANombre%20de%20produits%20%28environ%29%20%3A%0AMon%20Instagram%20ou%20TikTok%20%3A" aria-label="Devis gratuit sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5zm0 1.7a7.8 7.8 0 1 1-4 14.5l-.3-.2-2.8.7.7-2.7-.2-.3A7.8 7.8 0 0 1 12 4.2zm-3.3 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.6-3.6-3.1-.2-.3 0-.4.1-.6l.5-.6.3-.5v-.5l-.9-2.2c-.2-.5-.5-.5-.7-.5h-.6z"/></svg><span data-i18n="fwa">Devis gratuit</span></a>
 
 <script>{
 const s=document.getElementById('shots');
-const step=()=>{const f=s.querySelector('figure');return f?f.getBoundingClientRect().width+16:200};
+const step=()=>{const f=s.querySelector('figure');return (f?f.getBoundingClientRect().width+16:200)*(document.documentElement.dir==='rtl'?-1:1)};
 document.getElementById('prev').addEventListener('click',()=>s.scrollBy({left:-step(),behavior:'smooth'}));
 document.getElementById('next').addEventListener('click',()=>s.scrollBy({left:step(),behavior:'smooth'}));
 s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'})}});
 }</script>
+<script>
+// ===== Version arabe du portfolio (lien direct : ?lang=ar) =====
+(function(){
+ var T={
+  h1:"موقع متجركم الإلكتروني، <span>مصمَّم للجزائر</span>",
+  lead:"أصمّم مواقع للمتاجر التي تبيع على إنستغرام وتيك توك وواتساب: كتالوج واضح، سلة مشتريات، طلبات تصلكم مباشرة على واتساب، مع شرح واضح للتوصيل والدفع عند الاستلام.",
+  devis:"اطلبوا عرض سعر مجاني",voir:"شاهدوا أحد أعمالي",
+  k1:"لماذا موقع؟",t1:"البيع فقط على إنستغرام وواتساب مُتعب",
+  p1t:"نفس الأسئلة دائماً",p1p:"«بشحال؟»، «كاين؟»، «توصلو لـ…؟»: في موقعكم، الأجوبة موجودة مسبقاً.",
+  p2t:"كتالوج مرتّب أخيراً",p2p:"منتجاتكم مصنّفة حسب الفئة مع الصور، بدل أن تضيع بين المنشورات والستوريات.",
+  p3t:"ثقة أكبر",p3p:"واجهة حقيقية تطمئن الزبائن الجدد وتشجّعهم على الطلب.",
+  k2:"من أعمالي",raz:"متجر جزائري لمجوهرات المرأة: فولاذ مقاوم للصدأ، لؤلؤ، مرجان وأحجار. صمّمت موقعه من الألف إلى الياء.",
+  r1:"كتالوج مع فلاتر: قلائد، أساور، خواتم",r2:"سلة وطلب في 3 خطوات، يُرسل على واتساب",r3:"موقع بالفرنسية والعربية",
+  r4:"مساعدة تجيب الزبونات 24/24",r5:"التوصيل إلى 69 ولاية والدفع عند الاستلام",r6:"موقع خفيف وسريع حتى مع اتصال ضعيف",
+  visit:"زوروا الموقع",f1:"الرئيسية",f2:"الكتالوج",f3:"بطاقات المنتجات",f4:"الطلب في 3 خطوات",f5:"الأسئلة الشائعة",
+  k3:"خدماتي",t3:"ما يمكنني فعله لمتجركم",
+  s1t:"موقع متجر إلكتروني",s1p:"صفحة رئيسية، كتالوج، سلة وطلب على واتساب، بألوانكم، بالفرنسية و/أو العربية، ومناسب للهاتف.",
+  s2t:"منشورات مواقع التواصل",s2p:"منشورات وفيديوهات لإنستغرام وتيك توك، بالفرنسية أو الدارجة أو العربية، مع برنامج للنشر بانتظام.",
+  s3t:"التحديثات",s3p:"منتجات جديدة؟ أضيفها إلى موقعكم ليبقى الكتالوج محدَّثاً.",
+  ask:"أريد هذه الخدمة ←",
+  k4:"بالفيديو",t4:"30 ثانية لفهم كل شيء",v:"ما أصمّمه لمتجركم في لمحة. يمكنكم مشاركته مع صديقة تبيع عبر الإنترنت.",tt:"فيديوهات أخرى على تيك توك",
+  k5:"كيف نعمل",t5:"موقعكم في 4 خطوات",
+  e1t:"نتحدّث",e1p:"على واتساب، تحدّثونني عن متجركم.",e2t:"ترسلون منتجاتكم",e2p:"الصور، الأسماء، الفئات، ومعلومات التوصيل.",
+  e3t:"أصمّم موقعكم",e3p:"بألوانكم، وأريكم النتيجة.",e4t:"الموقع على الإنترنت",e4p:"توافقون وتشاركون رابطكم.",
+  k6:"الأسئلة الشائعة",t6:"هل تطرحون هذه الأسئلة؟",
+  q1:"ليس لدي حاسوب، هل هذه مشكلة؟",a1:"لا. كل شيء يتم عبر واتساب، وموقعكم يُتصفَّح ويُشارَك من الهاتف.",
+  q2:"كم يكلّف؟",a2:"حسب عدد منتجاتكم وما تريدونه. عرض السعر مجاني: راسلوني على واتساب.",
+  q3:"كيف تدفع زبائني؟",a3:"كالعادة، عند الاستلام. الموقع يرسل لكم الطلب على واتساب مع اسم الزبونة وهاتفها وولايتها.",
+  q4:"هل يمكن أن يكون الموقع بالعربية؟",a4:"نعم: بالفرنسية أو بالعربية أو باللغتين مع زر لتغيير اللغة.",
+  q5:"هل يمكنني إضافة منتجات لاحقاً؟",a5:"نعم. ترسلون لي الصور والمعلومات وأضيفها إلى موقعكم.",
+  t7:"كل متجر فريد من نوعه",pr:"السعر يعتمد على عدد منتجاتكم وما تريدونه. راسلوني للحصول على عرض سعر مجاني.",
+  pdf:"ملف الأعمال PDF",dl:"تحميل",fwa:"عرض سعر مجاني",
+  ft:"© Boutique En Ligne DZ · سامي مالم · تصميم مواقع للمتاجر الإلكترونية في الجزائر"
+ };
+ var WAa={
+  hello:"السلام عليكم سامي 👋 جيت من موقعك. حاب نعمل موقع لمتجري.",
+  devis:"السلام عليكم سامي 👋 حاب عرض سعر مجاني لمتجري.\nاسم المتجر:\nواش نبيع:\nعدد المنتجات (تقريباً):\nحساب إنستغرام أو تيك توك:",
+  site:"السلام عليكم سامي 👋 مهتم بموقع لمتجري الإلكتروني.",
+  pub:"السلام عليكم سامي 👋 مهتم بمنشورات إنستغرام / تيك توك لمتجري.",
+  maj:"السلام عليكم سامي 👋 عندي موقع وحاب نديرلو تحديثات."
+ };
+ var title=document.title,AR=false;
+ function setLang(ar){
+  AR=ar;var r=document.documentElement;r.lang=ar?"ar":"fr";r.dir=ar?"rtl":"ltr";
+  if(ar&&!document.getElementById("taj")){var l=document.createElement("link");l.id="taj";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap";document.head.appendChild(l)}
+  document.querySelectorAll("[data-i18n]").forEach(function(e){
+   if(e.dataset.fr===undefined)e.dataset.fr=e.innerHTML;
+   var k=e.getAttribute("data-i18n");e.innerHTML=ar&&T[k]?T[k]:e.dataset.fr;
+  });
+  document.querySelectorAll("[data-wa]").forEach(function(e){
+   if(e.dataset.frh===undefined)e.dataset.frh=e.href;
+   e.href=ar?"https://wa.me/213553455593?text="+encodeURIComponent(WAa[e.getAttribute("data-wa")]):e.dataset.frh;
+  });
+  document.title=ar?"Boutique En Ligne DZ · مواقع للمتاجر الإلكترونية في الجزائر":title;
+  var b=document.getElementById("lg");b.textContent=ar?"Français":"العربية";b.lang=ar?"fr":"ar";
+  try{localStorage.setItem("sm_lang",ar?"ar":"fr")}catch(e){}
+ }
+ document.getElementById("lg").addEventListener("click",function(){setLang(!AR)});
+ var q=/[?&]lang=(ar|fr)/.exec(location.search),s=null;try{s=localStorage.getItem("sm_lang")}catch(e){}
+ if((q&&q[1]=="ar")||(!q&&s=="ar"))setLang(true);
+})();
+
+</script>
 </body>
 </html>
