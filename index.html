@@ -70,7 +70,7 @@ p{margin:0}a{color:inherit}
 <div>
 <h1>Le site de ta boutique en ligne, <span>pensé pour l’Algérie</span></h1>
 <p class="lead">Je crée des sites pour les boutiques qui vendent sur Instagram, TikTok et WhatsApp : catalogue clair, panier, commande envoyée sur ton WhatsApp, livraison et paiement à la livraison bien expliqués.</p>
-<div class="cta"><a class="btn" href="https://wa.me/213553455593">Demander mon devis gratuit</a><a class="btn ghost" href="#realisation">Voir une réalisation</a></div>
+<div class="cta"><a class="btn" href="https://wa.me/213553455593">Demander mon devis gratuit</a><a class="btn ghost" href="#realisation">Voir mes réalisations</a></div>
 </div>
 <div class="fan" aria-label="Le site Accessoire AZ sur téléphone">
 <img src="img/bijoux.jpg" alt="Catalogue des bijoux">
@@ -97,6 +97,8 @@ p{margin:0}a{color:inherit}
 
 <style>
 .real{background:var(--card);border-block:1px solid var(--line)}
+.real2{background:var(--bg);border:0}
+@media(min-width:900px){.real2 .wrap>div:first-child{order:2}}
 .real .wrap{display:grid;gap:32px}@media(min-width:900px){.real .wrap{grid-template-columns:.8fr 1.2fr;align-items:center}}
 .ticks{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
 .ticks li{padding-left:32px;position:relative}
@@ -122,13 +124,37 @@ p{margin:0}a{color:inherit}
 </div>
 <div>
 <div class="shots" id="shots">
-<figure><img src="img/accueil.jpg" alt="Accueil"><figcaption>Accueil</figcaption></figure>
-<figure><img src="img/bijoux.jpg" alt="Catalogue"><figcaption>Catalogue</figcaption></figure>
-<figure><img src="img/bijoux2.jpg" alt="Fiches produits"><figcaption>Fiches produits</figcaption></figure>
-<figure><img src="img/etapes.jpg" alt="Commande en 3 étapes"><figcaption>Commande en 3 étapes</figcaption></figure>
-<figure><img src="img/faq.jpg" alt="Questions fréquentes"><figcaption>Questions fréquentes</figcaption></figure>
+<figure><img loading="lazy" src="img/accueil.jpg" alt="Accueil"><figcaption>Accueil</figcaption></figure>
+<figure><img loading="lazy" src="img/bijoux.jpg" alt="Catalogue"><figcaption>Catalogue</figcaption></figure>
+<figure><img loading="lazy" src="img/bijoux2.jpg" alt="Fiches produits"><figcaption>Fiches produits</figcaption></figure>
+<figure><img loading="lazy" src="img/etapes.jpg" alt="Commande en 3 étapes"><figcaption>Commande en 3 étapes</figcaption></figure>
+<figure><img loading="lazy" src="img/faq.jpg" alt="Questions fréquentes"><figcaption>Questions fréquentes</figcaption></figure>
 </div>
 <div class="nav"><button id="prev" aria-label="Capture précédente">‹</button><button id="next" aria-label="Capture suivante">›</button></div>
+</div>
+</div></section>
+
+<section class="band real real2" id="realisation-2"><div class="wrap">
+<div>
+<p class="kicker">Réalisation · mon propre projet</p>
+<h2>SM Livraison Alger</h2>
+<p style="color:var(--soft);margin-top:14px">Un site pour un service de livraison de colis à Alger, en moto ou en voiture. Le client remplit un petit formulaire et sa demande part toute prête sur WhatsApp.</p>
+<ul class="ticks">
+<li>Formulaire de course qui prépare le message WhatsApp</li>
+<li>Site en français et en arabe, avec bouton pour changer de langue</li>
+<li>Recherche parmi les 57 communes d'Alger</li>
+<li>Aperçu soigné quand le lien est partagé sur WhatsApp</li>
+</ul>
+<a class="btn" href="https://sm-livraison-alger.netlify.app">Visiter le site</a>
+</div>
+<div>
+<div class="shots" id="shots2">
+<figure><img loading="lazy" src="img/livraison-accueil.jpg" alt="Accueil de SM Livraison"><figcaption>Accueil</figcaption></figure>
+<figure><img loading="lazy" src="img/livraison-services.jpg" alt="Services de livraison"><figcaption>Services</figcaption></figure>
+<figure><img loading="lazy" src="img/livraison-formulaire.jpg" alt="Formulaire de course"><figcaption>Formulaire WhatsApp</figcaption></figure>
+<figure><img loading="lazy" src="img/livraison-communes.jpg" alt="Recherche de commune"><figcaption>Communes d'Alger</figcaption></figure>
+</div>
+<div class="nav"><button id="prev2" aria-label="Capture précédente">‹</button><button id="next2" aria-label="Capture suivante">›</button></div>
 </div>
 </div></section>
 
@@ -199,11 +225,14 @@ p{margin:0}a{color:inherit}
 <footer class="band" style="padding-block:24px;text-align:center;color:var(--soft);font-size:14px">© Boutique En Ligne DZ · Samy Mallem · Création de sites pour boutiques en ligne en Algérie</footer>
 
 <script>{
-const s=document.getElementById('shots');
+const wire=(id,p,n)=>{
+const s=document.getElementById(id);if(!s)return;
 const step=()=>{const f=s.querySelector('figure');return f?f.getBoundingClientRect().width+16:200};
-document.getElementById('prev').addEventListener('click',()=>s.scrollBy({left:-step(),behavior:'smooth'}));
-document.getElementById('next').addEventListener('click',()=>s.scrollBy({left:step(),behavior:'smooth'}));
+document.getElementById(p).addEventListener('click',()=>s.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById(n).addEventListener('click',()=>s.scrollBy({left:step(),behavior:'smooth'}));
 s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();s.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();s.scrollBy({left:-step(),behavior:'smooth'})}});
+};
+wire('shots','prev','next');wire('shots2','prev2','next2');
 }</script>
 </body>
 </html>
